@@ -1,0 +1,21 @@
+##copies a lossless file and converts it to .mp3##
+
+using namespace std;
+
+int main() {
+    std::string inputFile = "audio.flac";
+    std::string outputFile = "audio.mp3";
+    
+    // Command: ffmpeg -i input.flac -ab 320k output.mp3
+    std::string command = "ffmpeg -i " + inputFile + " -ab 320k " + outputFile;
+    
+    int result = std::system(command.c_str());
+    
+    if (result == 0) {
+        std::cout << "Conversion successful!" << std::endl;
+    } else {
+        std::cerr << "Conversion failed." << std::endl;
+    }
+    
+    return 0;
+}
